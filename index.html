@@ -194,7 +194,7 @@ input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
           <li>لطلب الضمان ابعت رقم الطلب وصورة المشكلة على واتساب.</li>
         </ul></div>
         <div class="links">
-          <a class="btn" href="https://tinyurl.com/mando-guarantee">شوف الضمان وتجارب العملاء</a>
+          <a class="btn" href="reviews.html">شوف الضمان وتجارب العملاء</a>
           <a class="btn ghost" href="https://t.me/MandostoreSubscriptions">تابع عروضنا على تليجرام</a>
           <a class="btn ghost" id="gWa" href="#">كلمنا على واتساب</a>
         </div>
@@ -406,7 +406,7 @@ function step0(){
     ${d.inc?`<div class="dsec"><h4>بيشمل</h4><div class="chips">${d.inc.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`:""}
     <div class="dsec"><h4>طريقة التفعيل</h4><ol>${d.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
     ${d.extra?`<div class="warn">${esc(d.extra)}</div>`:""}
-    <div class="dsec"><h4>الضمان</h4><p class="info" style="margin:0">${esc(d.g)} <a href="https://tinyurl.com/mando-guarantee">تجارب العملاء</a></p></div>
+    <div class="dsec"><h4>الضمان</h4><p class="info" style="margin:0">${esc(d.g)} <a href="reviews.html">تجارب العملاء</a></p></div>
     <div class="acts">${plans?`<button class="btn" id="go" type="button">اطلب الآن</button>`:`<a class="btn ghost" href="${wa("مرحبًا MANDO STORE، " + o.s + " هيتوفر إمتى؟")}">اسألنا إمتى يتوفر</a>`}</div>`;
   if(plans){
     body.querySelectorAll(".pl button").forEach(b=>b.addEventListener("click",()=>{
