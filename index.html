@@ -1,4 +1,5 @@
 <title>MANDO STORE</title>
+<meta name="description" content="MANDO STORE: اشتراكات الذكاء الاصطناعي والتصميم والترفيه والتعليم بأسعار مميزة، مع ضمان ودعم فني بعد البيع.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -57,6 +58,7 @@ nav ul a:hover{color:var(--blue)}
 .prod .top{display:flex;align-items:center;gap:12px}
 .badge img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .badge{width:48px;height:48px;border-radius:12px;background:var(--pale);overflow:hidden;display:grid;place-items:center;font:700 19px "Readex Pro",sans-serif;color:var(--blue);flex:none}
+.hot{align-self:flex-start;background:var(--pale);color:var(--blue);font:600 12px "IBM Plex Sans Arabic",sans-serif;padding:3px 10px;border-radius:999px}
 .prod h4{font-size:17px;direction:ltr;text-align:right}
 .prod .from{font-size:14px;color:var(--soft)}
 .prod .from b{color:var(--ink);white-space:nowrap}
@@ -150,7 +152,7 @@ input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 <header class="top band" dir="rtl">
   <nav class="wrap">
     <div class="logo"><i></i>MANDO STORE</div>
-    <ul><li><a href="#products">الاشتراكات</a></li><li><a href="#guarantee">الضمان</a></li><li><a href="#how">طريقة الطلب</a></li><li><a href="about.html">من نحن</a></li><li><a href="#faq">أسئلة شائعة</a></li></ul>
+    <ul><li><a href="#best">الأكثر مبيعاً</a></li><li><a href="#products">الاشتراكات</a></li><li><a href="#guarantee">الضمان</a></li><li><a href="#how">طريقة الطلب</a></li><li><a href="about.html">من نحن</a></li><li><a href="#faq">أسئلة شائعة</a></li></ul>
     <a class="btn" href="#products">اطلب الآن</a>
   </nav>
 </header>
@@ -165,6 +167,14 @@ input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
         <div class="ticks"><span>موزّع معتمد</span><span>ضمان على الاشتراك</span><span>دعم فني بعد البيع</span></div>
       </div>
       <div class="fig" id="fig" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band sec" id="best">
+    <div class="wrap">
+      <h2>الأكثر مبيعاً</h2>
+      <p class="lead">أكتر خدمات بتتطلب كل يوم. اختار أي واحدة واضغط التفاصيل والطلب.</p>
+      <div class="grid" id="bestGrid"></div>
     </div>
   </section>
 
@@ -235,7 +245,7 @@ input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 <footer class="band" dir="rtl">
   <div class="wrap">
     <div><b>MANDO STORE</b> · مصر</div>
-    <div>واتساب: <a dir="ltr" href="https://wa.me/201130909337">0126 009 9420</a> · <a href="https://t.me/MandostoreSubscriptions">تليجرام</a></div>
+    <div>واتساب: <a dir="ltr" href="https://wa.me/201130909337">0113 090 9337</a> · <a href="https://t.me/MandostoreSubscriptions">تليجرام</a></div>
     <div>أسماء التطبيقات علامات تجارية لأصحابها.</div>
   </div>
 </footer>
@@ -532,6 +542,15 @@ function open(s,c){
 }
 function close(){ ov.hidden = true; document.body.style.overflow = ""; }
 list.addEventListener("click",e=>{ const b = e.target.closest("button[data-s]"); if(b) open(b.dataset.s, b.dataset.c); });
+/* الأكثر مبيعاً: نفس كروت الاشتراكات لأعلى الخدمات طلباً */
+const BEST = [["ChatGPT","ai"],["Canva Pro","design"],["CapCut Pro","design"],["Netflix","tv"],["YouTube Premium","tv"],["Spotify","music"]];
+const bestGrid = document.getElementById("bestGrid");
+bestGrid.innerHTML = BEST.map(([it,c])=>`<article class="prod">
+  <span class="hot">الأكثر طلباً</span>
+  <div class="top">${badge(it)}<div><h4>${it}</h4><div class="from">${PRICES[it]?`يبدأ من <b>${egp(Math.min(...PRICES[it].map(x=>x[1])))}</b>`:`<span class="na">غير متوفر الآن</span>`}</div></div></div>
+  ${PRICES[it]?`<button class="btn" type="button" data-s="${it}" data-c="${c}">التفاصيل والطلب</button>`:`<button class="btn ghost" type="button" data-s="${it}" data-c="${c}">التفاصيل</button>`}
+</article>`).join("");
+bestGrid.addEventListener("click",e=>{ const b = e.target.closest("button[data-s]"); if(b) open(b.dataset.s, b.dataset.c); });
 document.getElementById("close").addEventListener("click",close);
 ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !ov.hidden) close(); });
@@ -561,4 +580,4 @@ const draw = () => {
 };
 const ro = new ResizeObserver(draw); ro.observe(s);
 }
-                            </script>
+</script>
