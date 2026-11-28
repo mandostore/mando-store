@@ -543,7 +543,7 @@ function open(s,c){
 function close(){ ov.hidden = true; document.body.style.overflow = ""; }
 list.addEventListener("click",e=>{ const b = e.target.closest("button[data-s]"); if(b) open(b.dataset.s, b.dataset.c); });
 /* الأكثر مبيعاً: نفس كروت الاشتراكات لأعلى الخدمات طلباً */
-const BEST = [["ChatGPT","ai"],["Canva Pro","design"],["CapCut Pro","design"],["Netflix","tv"],["YouTube Premium","tv"],["Spotify","music"]];
+const BEST = [["ChatGPT","ai"],["Claude","ai"],["Gemini AI Pro","ai"],["CapCut Pro","design"],["Adobe Creative Cloud","design"],["Higgsfield","ai"]];
 const bestGrid = document.getElementById("bestGrid");
 bestGrid.innerHTML = BEST.map(([it,c])=>`<article class="prod">
   <span class="hot">الأكثر طلباً</span>
